@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -45,100 +45,56 @@
     <section class="section">
       <h1 class="section__title">Каталог товаров</h1>
       <p class="section__text">
-        На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены фильтры, сортировка и более
-        подробные карточки.
+        Карточки товаров выводятся из массива в файле js/data.js. Товары можно искать по названию,
+        отбирать по категории и сортировать.
       </p>
     </section>
 
     <section class="catalog-layout">
       <aside class="catalog-filters">
-        <h2 class="catalog-filters__title">Фильтры</h2>
+        <h2 class="catalog-filters__title">Поиск и фильтры</h2>
 
-        <form class="filters-form" action="#" method="get">
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Категория</legend>
+        <section class="catalog-controls" aria-label="Управление каталогом">
+          <div class="catalog-controls__group">
+            <label class="catalog-controls__label" for="catalog-search">Поиск товара</label>
+            <input
+              id="catalog-search"
+              class="catalog-controls__input"
+              type="search"
+              placeholder="Введите название товара"
+              autocomplete="off"
+            >
+          </div>
 
-            <label class="filters-form__label">
-              <input class="filters-form__checkbox" type="checkbox" name="category" value="all">
-              Все товары
-            </label>
+          <div class="catalog-controls__group">
+            <label class="catalog-controls__label" for="category-filter">Категория</label>
+            <select id="category-filter" class="catalog-controls__select">
+              <option value="all">Все категории</option>
+              <option value="audio">Аудио</option>
+              <option value="input">Клавиатуры и мыши</option>
+              <option value="accessories">Аксессуары</option>
+            </select>
+          </div>
 
-            <label class="filters-form__label">
-              <input class="filters-form__checkbox" type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
-
-            <label class="filters-form__label">
-              <input class="filters-form__checkbox" type="checkbox" name="category" value="new">
-              Новинки
-            </label>
-          </fieldset>
-
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Цена</legend>
-
-            <label class="filters-form__label" for="price-from">От</label>
-            <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-            <label class="filters-form__label" for="price-to">До</label>
-            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-
-          <button class="button button--primary filters-form__button" type="submit">Применить</button>
-        </form>
+          <div class="catalog-controls__group">
+            <label class="catalog-controls__label" for="sort-select">Сортировка</label>
+            <select id="sort-select" class="catalog-controls__select">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="title-asc">По названию А-Я</option>
+            </select>
+          </div>
+        </section>
       </aside>
 
       <section class="catalog-products">
         <h2 class="catalog-products__title">Список товаров</h2>
-
-        <div class="products-grid">
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <h3 class="product-card__title">Беспроводные наушники</h3>
-            <p class="product-card__description">Bluetooth 5.3, активное шумоподавление, до 30 часов работы.</p>
-            <p class="product-card__price">Цена: 4 990 руб. <s class="product-card__old-price">5 990 руб.</s></p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <h3 class="product-card__title">Механическая клавиатура</h3>
-            <p class="product-card__description">Компактная раскладка 75%, подсветка, переключатели Red.</p>
-            <p class="product-card__price">Цена: 6 500 руб.</p>
-            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-          </article>
-
-          <article class="product-card">
-            <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <h3 class="product-card__title">Портативная колонка</h3>
-            <p class="product-card__description">Защита от воды IPX7, мощность 20 Вт, до 12 часов работы.</p>
-            <p class="product-card__price">Цена: 3 200 руб.</p>
-            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-          </article>
-
-          <article class="product-card">
-            <h3 class="product-card__title">Игровая мышь</h3>
-            <p class="product-card__description">Сенсор 26 000 DPI, вес 63 г, беспроводное подключение.</p>
-            <p class="product-card__price">Цена: 3 900 руб.</p>
-            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <h3 class="product-card__title">Внешний аккумулятор</h3>
-            <p class="product-card__description">Ёмкость 20 000 мА·ч, быстрая зарядка 65 Вт, USB-C.</p>
-            <p class="product-card__price">Цена: 2 700 руб. <s class="product-card__old-price">3 200 руб.</s></p>
-            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-          </article>
-
-          <article class="product-card">
-            <h3 class="product-card__title">Веб-камера Full HD</h3>
-            <p class="product-card__description">1080p 60 к/с, автофокус, встроенный стереомикрофон.</p>
-            <p class="product-card__price">Цена: 3 500 руб.</p>
-            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-          </article>
-        </div>
+        <p class="catalog-count" aria-live="polite"></p>
+        <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+        <div class="products-grid" data-products-container></div>
       </section>
+    </section>
     </section>
   </main>
 

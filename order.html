@@ -12,7 +12,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <script src="js/order.js" defer></script>
+  <script src="js/validation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -47,21 +47,24 @@
         Заполните форму, и менеджер свяжется с вами для подтверждения заказа.
       </p>
 
-      <form class="order-form order-form--page" id="page-order-form" action="#" method="post">
+      <form class="order-form order-form--page" id="page-order-form" action="#" method="post" novalidate>
         <div class="order-form__field">
-          <label class="order-form__label" for="page-name">Имя</label>
-          <input class="order-form__input" id="page-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+          <label class="order-form__label" for="order-name">Имя</label>
+          <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+          <p class="form-error" id="order-name-error"></p>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="page-email">E-mail</label>
-          <input class="order-form__input" id="page-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+          <label class="order-form__label" for="order-email">E-mail</label>
+          <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+          <p class="form-error" id="order-email-error"></p>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="page-phone">Телефон</label>
-          <input class="order-form__input" id="page-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+          <label class="order-form__label" for="order-phone">Телефон</label>
+          <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
           <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+          <p class="form-error" id="order-phone-error"></p>
         </div>
 
         <div class="order-form__field">
@@ -94,9 +97,7 @@
           <button class="button button--secondary" type="reset">Очистить</button>
         </div>
 
-        <p class="success-message order-form__field--wide" id="page-success-message" role="status" hidden>
-          Заявка отправлена! Менеджер свяжется с вами в течение часа.
-        </p>
+        <p class="form-message order-form__field--wide" aria-live="polite"></p>
       </form>
     </section>
   </main>
