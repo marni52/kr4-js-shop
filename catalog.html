@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог товаров учебного интернет-магазина: наушники, клавиатуры, колонки и другие аксессуары.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог товаров — Учебный интернет-магазин">
+  <meta property="og:description" content="Каталог товаров учебного интернет-магазина: наушники, клавиатуры, колонки и другие аксессуары.">
+  <meta property="og:image" content="https://marni52.github.io/kr4-js-shop/images/preview.jpg">
+  <title>Каталог товаров — Учебный интернет-магазин</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заявку</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Каталог</span>
+    </nav>
+
+    <section class="section">
+      <h1 class="section__title">Каталог товаров</h1>
+      <p class="section__text">
+        На этой странице представлен учебный каталог товаров.
+        В дальнейшем здесь будут добавлены фильтры, сортировка и более
+        подробные карточки.
+      </p>
+    </section>
+
+    <section class="catalog-layout">
+      <aside class="catalog-filters">
+        <h2 class="catalog-filters__title">Фильтры</h2>
+
+        <form class="filters-form" action="#" method="get">
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Категория</legend>
+
+            <label class="filters-form__label">
+              <input class="filters-form__checkbox" type="checkbox" name="category" value="all">
+              Все товары
+            </label>
+
+            <label class="filters-form__label">
+              <input class="filters-form__checkbox" type="checkbox" name="category" value="popular">
+              Популярные
+            </label>
+
+            <label class="filters-form__label">
+              <input class="filters-form__checkbox" type="checkbox" name="category" value="new">
+              Новинки
+            </label>
+          </fieldset>
+
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Цена</legend>
+
+            <label class="filters-form__label" for="price-from">От</label>
+            <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
+
+            <label class="filters-form__label" for="price-to">До</label>
+            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+          </fieldset>
+
+          <button class="button button--primary filters-form__button" type="submit">Применить</button>
+        </form>
+      </aside>
+
+      <section class="catalog-products">
+        <h2 class="catalog-products__title">Список товаров</h2>
+
+        <div class="products-grid">
+          <article class="product-card product-card--discount">
+            <span class="product-card__badge">Скидка</span>
+            <h3 class="product-card__title">Беспроводные наушники</h3>
+            <p class="product-card__description">Bluetooth 5.3, активное шумоподавление, до 30 часов работы.</p>
+            <p class="product-card__price">Цена: 4 990 руб. <s class="product-card__old-price">5 990 руб.</s></p>
+            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card">
+            <h3 class="product-card__title">Механическая клавиатура</h3>
+            <p class="product-card__description">Компактная раскладка 75%, подсветка, переключатели Red.</p>
+            <p class="product-card__price">Цена: 6 500 руб.</p>
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <h3 class="product-card__title">Портативная колонка</h3>
+            <p class="product-card__description">Защита от воды IPX7, мощность 20 Вт, до 12 часов работы.</p>
+            <p class="product-card__price">Цена: 3 200 руб.</p>
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          </article>
+
+          <article class="product-card">
+            <h3 class="product-card__title">Игровая мышь</h3>
+            <p class="product-card__description">Сенсор 26 000 DPI, вес 63 г, беспроводное подключение.</p>
+            <p class="product-card__price">Цена: 3 900 руб.</p>
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          </article>
+
+          <article class="product-card product-card--discount">
+            <span class="product-card__badge">Скидка</span>
+            <h3 class="product-card__title">Внешний аккумулятор</h3>
+            <p class="product-card__description">Ёмкость 20 000 мА·ч, быстрая зарядка 65 Вт, USB-C.</p>
+            <p class="product-card__price">Цена: 2 700 руб. <s class="product-card__old-price">3 200 руб.</s></p>
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          </article>
+
+          <article class="product-card">
+            <h3 class="product-card__title">Веб-камера Full HD</h3>
+            <p class="product-card__description">1080p 60 к/с, автофокус, встроенный стереомикрофон.</p>
+            <p class="product-card__price">Цена: 3 500 руб.</p>
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+  <a class="back-to-top" href="#">Наверх</a>
+</body>
+</html>

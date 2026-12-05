@@ -1,0 +1,329 @@
+/*
+Адаптивные стили для контрольной работы №3.
+Подход: Mobile First.
+Базовые стили рассчитаны на мобильный экран.
+Расширения добавляются через min-width медиазапросы.
+*/
+
+/* ===============================
+   1. Базовые правила
+   =============================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+main {
+  padding: var(--space-md);
+}
+
+.section,
+.hero,
+.aside-info,
+.breadcrumbs,
+.catalog-layout,
+.product {
+  width: min(100%, var(--container-width));
+  margin-inline: auto;
+}
+
+/* ===============================
+   2. Шапка и навигация
+   =============================== */
+
+/* на телефоне шапка не закреплена, чтобы не занимать пол-экрана */
+.site-header {
+  position: static;
+}
+
+.site-header__inner {
+  padding: var(--space-md);
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-xs);
+}
+
+.site-nav__link {
+  display: block;
+  padding: 10px var(--space-md);
+}
+
+/* ===============================
+   3. Hero-блок
+   =============================== */
+
+.hero {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.hero__title {
+  font-size: clamp(28px, 7vw, 48px);
+  line-height: 1.1;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+/* ===============================
+   4. Карточки товаров
+   =============================== */
+
+.products-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+/* кнопки в карточке крупнее, чтобы удобно нажимать пальцем */
+.product-card .button {
+  min-height: 44px;
+}
+
+/* ===============================
+   5. Каталог
+   =============================== */
+
+.catalog-layout {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "products";
+}
+
+/* ===============================
+   6. Страница товара и таблица
+   =============================== */
+
+.product {
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.product__image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-table {
+  min-width: 480px;
+}
+
+/* ===============================
+   7. Формы и модальное окно
+   =============================== */
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  min-height: 44px;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__actions {
+  flex-wrap: wrap;
+}
+
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: var(--space-md);
+}
+
+.back-to-top {
+  right: var(--space-md);
+  bottom: var(--space-md);
+}
+
+/* ===============================
+   8. Планшет (от 640px)
+   =============================== */
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   9. Планшет (от 768px)
+   =============================== */
+
+@media (min-width: 768px) {
+  main {
+    padding: var(--space-lg);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .site-header__inner {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .site-nav__link {
+    padding: var(--space-sm) 12px;
+  }
+
+  .order-form--page {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-md);
+  }
+
+  .order-form--page .order-form__field--wide,
+  .order-form--page .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-dialog {
+    padding: var(--space-lg);
+  }
+
+  .back-to-top {
+    right: var(--space-xl);
+    bottom: var(--space-xl);
+  }
+}
+
+/* ===============================
+   10. Desktop (от 1024px)
+   =============================== */
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 100px;
+  }
+
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+/* ===============================
+   11. Широкий экран (от 1280px)
+   =============================== */
+
+@media (min-width: 1280px) {
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   12. Доступность
+   =============================== */
+
+/* ссылка пропуска: видна только при фокусе с клавиатуры */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 8px 12px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  color: #ffffff;
+}
+
+/* общий видимый фокус для всех интерактивных элементов */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.site-nav__link:focus-visible,
+.button:focus-visible,
+.back-to-top:focus-visible,
+.order-form__input:focus-visible,
+.order-form__select:focus-visible,
+.order-form__textarea:focus-visible {
+  outline-width: 3px;
+}
+
+/* main получает фокус после перехода по skip-link — рамка не нужна */
+main:focus {
+  outline: none;
+}
