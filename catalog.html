@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
   <script src="js/catalog.js" defer></script>
 </head>
 <body>
@@ -28,6 +29,7 @@
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заявку</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span class="cart-counter">0</span>)</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
@@ -91,6 +93,7 @@
       <section class="catalog-products">
         <h2 class="catalog-products__title">Список товаров</h2>
         <p class="catalog-count" aria-live="polite"></p>
+        <p class="catalog-message" role="status"></p>
         <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
         <div class="products-grid" data-products-container></div>
       </section>
