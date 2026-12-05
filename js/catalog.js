@@ -6,6 +6,7 @@ const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
 const catalogCount = document.querySelector('.catalog-count');
 const catalogEmpty = document.querySelector('.catalog-empty');
+const catalogMessage = document.querySelector('.catalog-message');
 
 if (!productsContainer) {
   console.warn('Контейнер товаров не найден. Проверьте data-products-container.');
@@ -178,7 +179,12 @@ if (productsContainer) {
       return;
     }
 
+    addToCart(selectedProduct.id);
     console.log(`Товар добавлен в корзину: ${selectedProduct.title}`);
+
+    if (catalogMessage) {
+      catalogMessage.textContent = `«${selectedProduct.title}» добавлен в корзину.`;
+    }
   });
 
   updateCatalog();
