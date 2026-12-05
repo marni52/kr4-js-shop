@@ -639,3 +639,16 @@ a:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 3px;
 }
+
+/* ===============================
+   10. Блок проверки JavaScript
+   =============================== */
+
+.product-output {
+  padding: 16px;
+  overflow-x: auto;
+  color: #f9fafb;
+  background-color: #111827;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
