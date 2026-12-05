@@ -24,3 +24,14 @@
 ## Принцип безопасного вывода данных
 
 Для вывода пользовательских данных и данных, которые в будущем могут прийти из формы, `localStorage` или API, используется `textContent`, а не `innerHTML`. `innerHTML` разбирает строку как HTML, поэтому строка вида `<img src=x onerror=alert(1)>` выполнит код. `textContent` выводит такую строку просто как текст.
+
+## Практическая работа №16
+
+Выполнено:
+- один объект товара заменён массивом `products` из 8 товаров магазина;
+- у каждого товара есть `id`, `title`, `category`, `price`, `discountPercent`, `rating`, `isAvailable`;
+- написаны функции `getProductTitles`, `getAvailableProducts`, `searchProducts`, `filterProductsByCategory`, `sortProductsByPrice`, `findProductById`, `calculateTotalPrice`, `countAvailableProducts`, `calculateAveragePrice`, `getPreparedProducts`;
+- работа функций проверена через консоль (`console.log`, `console.table`);
+- краткий результат выведен на главную страницу через `textContent`.
+
+Использованные методы массивов: `map`, `filter`, `find`, `sort`, `reduce`.
